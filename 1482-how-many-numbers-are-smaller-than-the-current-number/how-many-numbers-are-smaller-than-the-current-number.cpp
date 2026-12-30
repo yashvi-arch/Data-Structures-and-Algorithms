@@ -2,17 +2,23 @@ class Solution {
 public:
     vector<int> smallerNumbersThanCurrent(vector<int>& nums) {
         int n=nums.size();
-        vector<int>ans;
-        for(int i=0;i<n;i++){
-            int cnt=0;
-            for(int j=0;j<n;j++){
-                if(nums[j]<nums[i]){
-                    cnt++;
-                }
+        unordered_map<int,int>mpp; //o(n)
+        vector<int>temp; //o(n)
+        temp=nums;
+        sort(temp.begin(),temp.end()); //o(nlogn)
+        for(int i=0;i<temp.size();i++){ //o(n)
+            if(mpp.find(temp[i])==mpp.end()){
+                mpp[temp[i]]=i;
             }
-            ans.push_back(cnt);
+        }
+        vector<int>ans; //o(n)
+        for(int i=0;i<n;i++){ //o(n)
+            ans.push_back(mpp[nums[i]]);
         }
         return ans;
         
     }
 };
+
+//total time=o(n)+o(n)+o(nlogn)~o(2n)+o(nlogn)~o(nlogn)
+//space= o(3n)~o(n)
